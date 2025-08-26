@@ -58,15 +58,13 @@ public class PersonController {
                 updated.getConstituencyId()));
     }
 
-    // 4. Fetch all persons with pagination
-    @GetMapping
+     @GetMapping
     public ResponseEntity<Page<Person>> getAllPersons(@RequestParam(defaultValue = "0") int page,
                                                       @RequestParam(defaultValue = "5") int size) {
         return ResponseEntity.ok(personService.getAllPersons(PageRequest.of(page, size)));
     }
 
-    // 5. Search persons by name
-    @GetMapping("/search")
+     @GetMapping("/search")
     public ResponseEntity<List<Person>> searchPersons(@RequestParam String name) {
         return ResponseEntity.ok(personService.searchByName(name));
     }
